@@ -108,6 +108,23 @@ class RouteGuideServicer(route_guide_pb2_grpc.RouteGuideServicer):
         )
 
     # bidirectional stream
+    #
+    # SHARE NOTES BETWEEN CLIENTS (all changes are comments, none are active):
+    # 1. At the top of the file add:
+    #        import threading
+    # 2. In __init__ (line 60) add:
+    #        self.notes = []                    # one list for all calls
+    #        self.notes_lock = threading.Lock() # calls run in threads
+    # 3. In RouteChat delete `prev_notes = []`.
+    # 4. Replace the body of the outer loop with:
+    #        with self.notes_lock:
+    #            snapshot = list(self.notes)    # copy: others may append
+    #            self.notes.append(new_note)
+    #        for prev_note in snapshot:
+    #            if prev_note.location == new_note.location:
+    #                yield prev_note
+    #    Do not `yield` inside the lock. A slow client would block all calls.
+    # Note: self.notes grows without limit. Add a size cap for real use.
     def RouteChat(self, request_iterator, context):
         prev_notes = []
         for new_note in request_iterator:

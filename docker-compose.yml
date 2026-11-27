@@ -14,10 +14,12 @@ services:
     profiles: [dev]
   server:
     <<: *base
-    command: uv run --no-sync python src/work/greeter_server.py
+    working_dir: /work/src/work/route_guide
+    command: uv run --no-sync python route_guide_server.py
   client:
     <<: *base
-    command: uv run --no-sync python src/work/greeter_client.py
+    working_dir: /work/src/work/route_guide
+    command: uv run --no-sync python route_guide_client.py
     network_mode: service:server
     depends_on: [server]
     profiles: [client]

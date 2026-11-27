@@ -115,6 +115,21 @@ class RouteGuideServicer(route_guide_pb2_grpc.RouteGuideServicer):
             elapsed_time=int(elapsed_time),
         )
 
+    # SHARE NOTES BETWEEN CLIENTS (all changes are comments, none are active):
+    # 1. In __init__ (line 63) add:
+    #        self.notes = []   # one list for all calls
+    # 2. In RouteChat delete `prev_notes = []`.
+    # 3. Replace the body of the loop with:
+    #        snapshot = list(self.notes)   # copy: others may append at `yield`
+    #        self.notes.append(new_note)
+    #        for prev_note in snapshot:
+    #            if prev_note.location == new_note.location:
+    #                yield prev_note
+    # No lock is needed. All calls run in one thread. Python switches
+    # calls only at `await` and `yield`. The copy and the append have none.
+    # If you add an `await` between the copy and the append, use
+    # an asyncio.Lock. Do not `yield` while you hold it.
+    # Note: self.notes grows without limit. Add a size cap for real use.
     async def RouteChat(
         self,
         request_iterator: AsyncIterable[route_guide_pb2.RouteNote],
