@@ -37,9 +37,7 @@ def run():
             input_type = methods.input_type
             print(f"input type for this method: {input_type.full_name}")
 
-        request_desc = desc_pool.FindMessageTypeByName(
-            "helloworld.HelloRequest"
-        )
+        request_desc = desc_pool.FindMessageTypeByName("helloworld.HelloRequest")
         print(f"found request name: {request_desc.full_name}")
 
 
