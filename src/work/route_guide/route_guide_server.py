@@ -60,6 +60,7 @@ class RouteGuideServicer(route_guide_pb2_grpc.RouteGuideServicer):
     def __init__(self):
         self.db = route_guide_resources.read_route_guide_database()
 
+    # unary
     def GetFeature(self, request, context):
         feature = get_feature(self.db, request)
         if feature is None:
@@ -67,6 +68,7 @@ class RouteGuideServicer(route_guide_pb2_grpc.RouteGuideServicer):
         else:
             return feature
 
+    # response streaming rpc
     def ListFeatures(self, request, context):
         left = min(request.lo.longitude, request.hi.longitude)
         right = max(request.lo.longitude, request.hi.longitude)
@@ -81,6 +83,7 @@ class RouteGuideServicer(route_guide_pb2_grpc.RouteGuideServicer):
             ):
                 yield feature
 
+    # streaming request
     def RecordRoute(self, request_iterator, context):
         point_count = 0
         feature_count = 0
@@ -104,6 +107,7 @@ class RouteGuideServicer(route_guide_pb2_grpc.RouteGuideServicer):
             elapsed_time=int(elapsed_time),
         )
 
+    # bidirectional stream
     def RouteChat(self, request_iterator, context):
         prev_notes = []
         for new_note in request_iterator:
