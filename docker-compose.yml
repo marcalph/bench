@@ -1,0 +1,27 @@
+x-base: &base
+  build: .
+  image: bench
+  volumes:
+    - .:/work
+    - venv:/venv
+    - cache:/cache
+
+services:
+  dev:
+    <<: *base
+    stdin_open: true
+    tty: true
+    profiles: [dev]
+  server:
+    <<: *base
+    command: uv run --no-sync python src/work/greeter_server.py
+  client:
+    <<: *base
+    command: uv run --no-sync python src/work/greeter_client.py
+    network_mode: service:server
+    depends_on: [server]
+    profiles: [client]
+
+volumes:
+  venv:
+  cache:
