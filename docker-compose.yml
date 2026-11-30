@@ -1,5 +1,6 @@
 x-base: &base
   build: .
+  init: true
   image: bench
   volumes:
     - .:/work
