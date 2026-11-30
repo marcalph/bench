@@ -1,0 +1,51 @@
+syntax = "proto3";
+
+
+package bench.pubsub.v1;
+
+service PubSub {
+  rpc Publish(Event) returns (Ack) {}
+  rpc Subscribe(SubscribeRequest) returns (stream Event) {}
+}
+
+enum Topic {
+  TOPIC_UNSPECIFIED = 0;
+  TOPIC_WORLD_SNAPSHOT = 1;
+  TOPIC_OPERATOR_REQUEST = 2;
+}
+
+enum EntityKind {
+  ENTITY_KIND_UNSPECIFIED = 0;
+  ENTITY_KIND_UNIT = 1;
+  ENTITY_KIND_TRACK = 2;
+}
+
+message Entity {
+  string entity_id = 1;
+  EntityKind kind = 2;
+  double battery_percent = 3;
+}
+
+message WorldSnapshot {
+  uint64 sequence_number = 1;
+  repeated Entity entities = 2;
+}
+
+message OperatorRequest {
+  string asset_entity_id = 1;
+  string target_entity_id = 2;
+}
+
+message Event {
+  oneof payload {
+    WorldSnapshot world_snapshot = 1;
+    OperatorRequest operator_request = 2;
+  }
+}
+
+message Ack {}
+
+message SubscribeRequest {
+  repeated Topic topics = 1;        // empty = all topics
+  repeated EntityKind entity_kinds = 2;  // empty = whole snapshot
+}
