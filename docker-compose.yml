@@ -6,6 +6,14 @@ x-base: &base
     - venv:/venv
     - cache:/cache
 
+x-sub: &sub
+  <<: *base
+  working_dir: /work/src/work/pubsub
+  command: python subscriber.py
+  depends_on: [broker]
+  restart: on-failure
+  profiles: [pubsub]
+
 services:
   dev:
     <<: *base
@@ -17,6 +25,15 @@ services:
     working_dir: /work/src/work/pubsub
     command: python broker.py
     profiles: [pubsub]
+  sub-tracks:
+    <<: *sub
+    environment: {TOPICS: world_snapshot, KINDS: track}
+  sub-world:
+    <<: *sub
+    environment: {TOPICS: world_snapshot}
+  sub-ops:
+    <<: *sub
+    environment: {TOPICS: "world_snapshot,operator_request", KINDS: unit}
 
 volumes:
   venv:
