@@ -12,17 +12,11 @@ services:
     stdin_open: true
     tty: true
     profiles: [dev]
-  server:
+  broker:
     <<: *base
-    working_dir: /work/src/work/route_guide
-    command: uv run --no-sync python route_guide_server.py
-  client:
-    <<: *base
-    working_dir: /work/src/work/route_guide
-    command: uv run --no-sync python route_guide_client.py
-    network_mode: service:server
-    depends_on: [server]
-    profiles: [client]
+    working_dir: /work/src/work/pubsub
+    command: python broker.py
+    profiles: [pubsub]
 
 volumes:
   venv:
