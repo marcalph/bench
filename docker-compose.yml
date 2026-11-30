@@ -25,6 +25,9 @@ services:
     working_dir: /work/src/work/pubsub
     command: python broker.py
     profiles: [pubsub]
+  publisher:
+    <<: *sub
+    command: python publisher.py
   sub-tracks:
     <<: *sub
     environment: {TOPICS: world_snapshot, KINDS: track}
