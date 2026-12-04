@@ -43,7 +43,7 @@ async def main():
             if seq % 5 == 4:
                 await stub.Publish(engage())
                 print("sent engage", flush=True)
-            await asyncio.sleep(1)
+            await asyncio.sleep(0.05)
 
 
 asyncio.run(main())
