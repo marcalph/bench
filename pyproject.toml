@@ -10,10 +10,3 @@ dependencies = [
     "grpcio-health-checking>=1.85.4",
     "grpcio-tools>=1.85.4",
 ]
-
-[project.scripts]
-work = "work:main"
-
-[build-system]
-requires = ["uv_build>=0.13.10,<0.14.0"]
-build-backend = "uv_build"

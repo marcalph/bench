@@ -131,7 +131,7 @@ wheels = [
 [[package]]
 name = "work"
 version = "0.1.0"
-source = { editable = "." }
+source = { virtual = "." }
 dependencies = [
     { name = "eclipse-zenoh" },
     { name = "grpcio" },

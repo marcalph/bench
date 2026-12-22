@@ -9,7 +9,7 @@ x-base: &base
 
 x-sub: &sub
   <<: *base
-  working_dir: /work/src/work/pubsub
+  working_dir: /work/src/pubsub
   command: python subscriber.py
   depends_on: [broker]
   restart: on-failure
@@ -23,7 +23,7 @@ services:
     profiles: [dev]
   broker:
     <<: *base
-    working_dir: /work/src/work/pubsub
+    working_dir: /work/src/pubsub
     command: python broker.py
     profiles: [pubsub]
   publisher:
